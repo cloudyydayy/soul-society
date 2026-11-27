@@ -47,16 +47,16 @@ const customImages = {
     res_DEN: "image/den.png",        // ผู้รวมใจให้เป็นหนึ่ง [DEN]
 
     // ภาพผลลัพธ์ผสม (Hybrid) ทั้ง 10 คู่สาขา
-    res_DGD_DGA: "images/DGDDGA.png",    // นักออกแบบที่เล่าเรื่องด้วยภาพวาด (DGD + DGA)
-    res_DGD_AFX: "images/DGDAFX.png",    // นักออกแบบที่ทำให้ภาพขยับ (DGD + AFX)
-    res_DGD_IGD: "images/DGDIGD.png",    // นักออกแบบประสบการณ์ (DGD + IGD)
-    res_DGD_DEN: "images/DGDDEN.png",    // นักออกแบบที่เล่าเรื่องเก่ง (DGD + DEN)
-    res_DGA_AFX: "images/DGA-AFX.png",    // นักวาดที่ทำให้ภาพมีชีวิต (DGA + AFX)
-    res_DGA_IGD: "images/DGA + IGD.png",    // นักวาดโลกของเกม (DGA + IGD)
-    res_DGA_DEN: "images/DGA + DEN.png",    // ครีเอเตอร์สายวาด (DGA + DEN)
-    res_AFX_IGD: "images/AFX + IGD.png",    // นักสร้างโลกเสมือนจริง (AFX + IGD)
-    res_AFX_DEN: "images/AFX + DEN.png",    // นักเล่าเรื่องด้วยภาพยนตร์ (AFX + DEN)
-    res_IGD_DEN: "images/IGD + DEN.png"     // นักสร้างสนามเล่นให้คนมารวมกัน (IGD + DEN)
+    res_DGD_DGA: "image/DGDDGA.png",    // นักออกแบบที่เล่าเรื่องด้วยภาพวาด (DGD + DGA)
+    res_DGD_AFX: "image/DGDAFX.png",    // นักออกแบบที่ทำให้ภาพขยับ (DGD + AFX)
+    res_DGD_IGD: "image/DGDIGD.png",    // นักออกแบบประสบการณ์ (DGD + IGD)
+    res_DGD_DEN: "image/DGDDEN.png",    // นักออกแบบที่เล่าเรื่องเก่ง (DGD + DEN)
+    res_DGA_AFX: "image/DGA-AFX.png",    // นักวาดที่ทำให้ภาพมีชีวิต (DGA + AFX)
+    res_DGA_IGD: "image/DGA + IGD.png",    // นักวาดโลกของเกม (DGA + IGD)
+    res_DGA_DEN: "image/DGA + DEN.png",    // ครีเอเตอร์สายวาด (DGA + DEN)
+    res_AFX_IGD: "image/AFX + IGD.png",    // นักสร้างโลกเสมือนจริง (AFX + IGD)
+    res_AFX_DEN: "image/AFX + DEN.png",    // นักเล่าเรื่องด้วยภาพยนตร์ (AFX + DEN)
+    res_IGD_DEN: "image/IGD + DEN.png"     // นักสร้างสนามเล่นให้คนมารวมกัน (IGD + DEN)
 };
 
 /**
