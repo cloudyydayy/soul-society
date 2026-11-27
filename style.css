@@ -1,0 +1,1393 @@
+:root {
+    --bg-primary: #0b0a10;
+    --text-main: #f4f4f6;
+    --text-muted: #9ca3af;
+    --accent-color: #d4d4d8;
+    --accent-text: #09090b;
+    --accent-glow: rgba(212, 212, 216, 0.25);
+    --choice-bg: rgba(255, 255, 255, 0.035);
+    --choice-hover-bg: rgba(255, 255, 255, 0.09);
+    --choice-border: rgba(255, 255, 255, 0.11);
+    --choice-hover-border: rgba(255, 255, 255, 0.45);
+    --manga-shadow: rgba(255, 255, 255, 0.22);
+    --title-shadow-1: rgba(255, 255, 255, 0.14);
+    --title-shadow-2: rgba(113, 113, 122, 0.35);
+    /* Soul Eater Atmosphere Variables (Stage 0: Colorless Monochrome City) */
+    --moon-body: #3f3f46;
+    --moon-mouth: #141418;
+    --moon-glow: rgba(255, 255, 255, 0.05);
+    --wisp-color: rgba(212, 212, 216, 0.16);
+    --skyline-color: #13111c;
+    --fog-tint-1: rgba(161, 161, 170, 0.06);
+    --fog-tint-2: rgba(113, 113, 122, 0.05);
+    --star-tint: rgba(228, 228, 231, 0.65);
+}
+
+/* ระดับสีที่ 1: ประกายสีแรกเริ่มซึมเข้ามา (บทที่ 1 - ตื่นขึ้นในเมืองไร้สี) */
+body.color-stage-1 {
+    --bg-primary: #0d0b14;
+    --accent-color: #a78bfa;
+    --accent-text: #09090b;
+    --accent-glow: rgba(167, 139, 250, 0.32);
+    --choice-hover-bg: rgba(167, 139, 250, 0.11);
+    --choice-hover-border: rgba(167, 139, 250, 0.52);
+    --manga-shadow: rgba(167, 139, 250, 0.32);
+    --title-shadow-1: rgba(167, 139, 250, 0.24);
+    --title-shadow-2: rgba(99, 102, 241, 0.28);
+    --moon-body: #71717a;
+    --moon-mouth: #27272a;
+    --moon-glow: rgba(167, 139, 250, 0.12);
+    --wisp-color: rgba(167, 139, 250, 0.24);
+    --skyline-color: #161224;
+    --fog-tint-1: rgba(167, 139, 250, 0.08);
+    --fog-tint-2: rgba(99, 102, 241, 0.06);
+    --star-tint: rgba(196, 181, 253, 0.8);
+}
+
+/* ระดับสีที่ 2: แสงสีแห่งความหวังเริ่มก่อตัว (บทที่ 2 - ปัญหาของชาวเมือง) */
+body.color-stage-2 {
+    --bg-primary: #100b1b;
+    --accent-color: #38bdf8;
+    --accent-text: #09090b;
+    --accent-glow: rgba(56, 189, 248, 0.38);
+    --choice-hover-bg: rgba(56, 189, 248, 0.14);
+    --choice-hover-border: rgba(56, 189, 248, 0.6);
+    --manga-shadow: rgba(56, 189, 248, 0.42);
+    --title-shadow-1: rgba(56, 189, 248, 0.35);
+    --title-shadow-2: rgba(168, 85, 247, 0.35);
+    --moon-body: #a1a1aa;
+    --moon-mouth: #7f1d1d;
+    --moon-glow: rgba(56, 189, 248, 0.18);
+    --wisp-color: rgba(56, 189, 248, 0.3);
+    --skyline-color: #18122b;
+    --fog-tint-1: rgba(56, 189, 248, 0.1);
+    --fog-tint-2: rgba(168, 85, 247, 0.08);
+    --star-tint: rgba(125, 211, 252, 0.9);
+}
+
+/* ระดับสีที่ 3: จิตวิญญาณเริ่มตื่นขึ้นเต็มที่ (บทที่ 3-4 - ย่านของเธอ & เพื่อนร่วมทาง) */
+body.color-stage-3 {
+    --bg-primary: #120b20;
+    --text-muted: #d8b4fe;
+    --accent-color: #e879f9;
+    --accent-text: #09090b;
+    --accent-glow: rgba(232, 121, 249, 0.42);
+    --choice-hover-bg: rgba(232, 121, 249, 0.16);
+    --choice-hover-border: rgba(232, 121, 249, 0.68);
+    --manga-shadow: #38bdf8;
+    --title-shadow-1: #e879f9;
+    --title-shadow-2: #38bdf8;
+    --moon-body: #fde047;
+    --moon-mouth: #b91c1c;
+    --moon-glow: rgba(253, 224, 71, 0.22);
+    --wisp-color: rgba(232, 121, 249, 0.35);
+    --skyline-color: #1b1133;
+    --fog-tint-1: rgba(232, 121, 249, 0.12);
+    --fog-tint-2: rgba(244, 63, 94, 0.09);
+    --star-tint: rgba(253, 224, 71, 0.95);
+}
+
+/* ระดับสีที่ 4 (สูงสุด): คืนเทศกาลและฉากจบ (บทที่ 5 - สีสันคืนชีพสมบูรณ์) */
+body.color-restored {
+    --bg-primary: #130b22;
+    --text-main: #ffffff;
+    --text-muted: #c4b5fd;
+    --accent-color: #f43f5e;
+    --accent-text: #ffffff;
+    --accent-glow: rgba(244, 63, 94, 0.48);
+    --choice-bg: rgba(255, 255, 255, 0.045);
+    --choice-hover-bg: rgba(244, 63, 94, 0.18);
+    --choice-border: rgba(255, 255, 255, 0.15);
+    --choice-hover-border: rgba(244, 114, 182, 0.72);
+    --manga-shadow: #facc15;
+    --title-shadow-1: #f43f5e;
+    --title-shadow-2: #38bdf8;
+    /* Soul Eater Atmosphere Variables (Festival Night - Ch 5 & Finale) */
+    --moon-body: #facc15;
+    --moon-mouth: #dc2626;
+    --moon-glow: rgba(250, 204, 21, 0.32);
+    --wisp-color: rgba(168, 85, 247, 0.42);
+    --skyline-color: #1d1136;
+    --fog-tint-1: rgba(168, 85, 247, 0.15);
+    --fog-tint-2: rgba(244, 63, 94, 0.12);
+    --star-tint: rgba(250, 204, 21, 1);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: clamp(17px, 2.2vw, 20px);
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.85s ease;
+}
+
+/* เอฟเฟกต์คลื่นสีสันแผ่กระจายทั่วเมืองเมื่อปลดล็อกระดับสีใหม่ (Color Awakening Wave) */
+@keyframes colorAwakeningRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.05);
+        opacity: 0.72;
+    }
+
+    65% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+    }
+}
+
+.color-awakening-wave {
+    position: fixed;
+    top: 22%;
+    right: 14%;
+    width: 90vmax;
+    height: 90vmax;
+    border-radius: 9999px;
+    background: radial-gradient(circle, var(--wave-color, rgba(168, 85, 247, 0.45)) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 1;
+    animation: colorAwakeningRipple 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =========================================================
+           SOUL EATER ATMOSPHERIC BACKGROUND LAYER (Death City)
+           ========================================================= */
+@keyframes moonIdleFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(1.5deg);
+    }
+}
+
+@keyframes moonIdleFloatRestored {
+
+    0%,
+    100% {
+        transform: scale(1.05) translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.08) translateY(-10px) rotate(-1.5deg);
+    }
+}
+
+@keyframes fogDriftSlow {
+    0% {
+        transform: translateX(-8%) scale(1);
+        opacity: 0.32;
+    }
+
+    50% {
+        transform: translateX(8%) scale(1.08);
+        opacity: 0.55;
+    }
+
+    100% {
+        transform: translateX(-8%) scale(1);
+        opacity: 0.32;
+    }
+}
+
+@keyframes shootingStarFly {
+
+    0%,
+    72% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.3);
+    }
+
+    76% {
+        opacity: 0.95;
+        transform: translate3d(-110px, 68px, 0) rotate(-32deg) scaleX(1.15);
+    }
+
+    84%,
+    100% {
+        opacity: 0;
+        transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(0.4);
+    }
+}
+
+@keyframes sparkRise {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 0.85;
+    }
+
+    75% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-48vh) translateX(18px) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@keyframes windowTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    45% {
+        opacity: 0.92;
+    }
+
+    70% {
+        opacity: 0.35;
+    }
+}
+
+.se-bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.se-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 82% 14%, var(--moon-glow) 0%, transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.09) 0%, transparent 52%);
+    transition: background 1s ease;
+}
+
+/* ชั้นหมอกวิญญาณเคลื่อนไหว (Drifting Soul Fog) */
+.se-soul-fog {
+    position: absolute;
+    inset: -10%;
+    background:
+        radial-gradient(ellipse at 25% 75%, var(--fog-tint-1) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 65%, var(--fog-tint-2) 0%, transparent 50%);
+    animation: fogDriftSlow 16s ease-in-out infinite;
+    transition: background 1.2s ease, opacity 1s ease;
+}
+
+/* ฝนดาวตกวิญญาณ (Soul Shooting Stars) */
+.se-shooting-star {
+    position: absolute;
+    width: 145px;
+    height: 2px;
+    background: linear-gradient(90deg, #ffffff, var(--star-tint), transparent);
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px var(--star-tint));
+    opacity: 0;
+    animation: shootingStarFly 9s ease-in infinite;
+}
+
+.se-star-1 {
+    top: 12%;
+    right: 24%;
+    animation-delay: 1.5s;
+}
+
+.se-star-2 {
+    top: 24%;
+    right: 8%;
+    animation-delay: 5.8s;
+    animation-duration: 11s;
+}
+
+.se-star-3 {
+    top: 8%;
+    left: 48%;
+    animation-delay: 8.2s;
+    animation-duration: 12s;
+}
+
+/* ประกายวิญญาณลอยขึ้น (Soul Sparks) */
+.se-spark {
+    position: absolute;
+    bottom: 8%;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    opacity: 0;
+    animation: sparkRise 8s ease-in-out infinite;
+    transition: background-color 1s ease, box-shadow 1s ease;
+}
+
+.se-spark-1 {
+    left: 12%;
+    animation-delay: 0s;
+    animation-duration: 7.5s;
+}
+
+.se-spark-2 {
+    left: 28%;
+    animation-delay: 2.2s;
+    animation-duration: 9s;
+}
+
+.se-spark-3 {
+    left: 52%;
+    animation-delay: 4.1s;
+    animation-duration: 8.2s;
+}
+
+.se-spark-4 {
+    left: 74%;
+    animation-delay: 1.4s;
+    animation-duration: 9.5s;
+}
+
+.se-spark-5 {
+    left: 88%;
+    animation-delay: 3.6s;
+    animation-duration: 7.8s;
+}
+
+/* ลายเส้นมังงะทแยง (Manga Screentone Lines) */
+.se-manga-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.032;
+    background-image: repeating-linear-gradient(-45deg,
+            #ffffff 0px,
+            #ffffff 1px,
+            transparent 1px,
+            transparent 14px);
+}
+
+.se-title {
+    width: clamp(250px, 3em, 500px);
+    height: auto;
+    margin: 24px 0;
+}
+
+/* พระจันทร์เสี้ยวยิ้มแสยะฟันซิกแซก (Soul Eater Crescent Moon) */
+.se-moon {
+    position: absolute;
+    top: 4%;
+    right: 6%;
+    width: clamp(135px, 19vw, 240px);
+    height: clamp(135px, 19vw, 240px);
+    opacity: 0.44;
+    filter: drop-shadow(0 0 28px var(--moon-glow));
+    animation: moonIdleFloat 6.5s ease-in-out infinite;
+    transition: opacity 1s ease, filter 1s ease;
+}
+
+body.color-stage-1 .se-moon {
+    opacity: 0.52;
+}
+
+body.color-stage-2 .se-moon {
+    opacity: 0.62;
+}
+
+body.color-stage-3 .se-moon {
+    opacity: 0.72;
+}
+
+body.color-restored .se-moon {
+    opacity: 0.85;
+    animation: moonIdleFloatRestored 6s ease-in-out infinite;
+}
+
+.se-moon .moon-crescent {
+    fill: var(--moon-body);
+    transition: fill 1s ease;
+}
+
+.se-moon .moon-grin {
+    fill: var(--moon-mouth);
+    transition: fill 1s ease;
+}
+
+.se-moon .moon-teeth {
+    stroke: var(--moon-body);
+    transition: stroke 1s ease;
+}
+
+/* การตอบสนองของพระจันทร์เสี้ยว (Reactive Crescent Moon) */
+.se-moon-inner {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+}
+
+.se-moon.react-wink .moon-eye {
+    transform: scaleY(0.15) translateY(8px);
+    transform-origin: 95px 86px;
+}
+
+.se-moon.react-wide .moon-eye {
+    transform: scale(1.22);
+    transform-origin: 95px 86px;
+}
+
+.se-moon.react-grin .moon-mouth-group {
+    transform: scale(1.12) rotate(-3deg);
+    transform-origin: 98px 145px;
+}
+
+.se-moon.react-resonate {
+    opacity: 0.95 !important;
+    filter: drop-shadow(0 0 42px rgba(250, 204, 21, 0.75)) !important;
+}
+
+.moon-eye,
+.moon-mouth-group {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =========================================================
+           INTERACTIVE MECHANICS: WEAPON CARDS, SCRATCH & HOLD RESONATE
+           ========================================================= */
+@keyframes soulSelectedPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 18px rgba(244, 63, 94, 0.35), 4px 4px 0px var(--manga-shadow);
+    }
+
+    50% {
+        box-shadow: 0 0 28px rgba(250, 204, 21, 0.52), 5px 5px 0px var(--manga-shadow);
+    }
+}
+
+/* 1. อาวุธคู่ใจ (Interactive Soul Weapon Grid) */
+@keyframes weaponFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes weaponRingSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.weapon-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.weapon-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--weapon-aura, #f43f5e);
+}
+
+.weapon-card.selected,
+.weapon-card.is-selected {
+    transform: translateY(-4px) scale(1.03);
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(250, 204, 21, 0.14));
+    border-color: var(--weapon-aura, #facc15);
+    box-shadow: 0 0 28px var(--weapon-glow, rgba(250, 204, 21, 0.45));
+    animation: soulSelectedPulse 2.4s ease-in-out infinite;
+}
+
+.weapon-card.is-selected .weapon-selected-badge {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.weapon-selected-badge {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.9);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.weapon-icon-ring {
+    position: relative;
+    animation: weaponFloat 3.4s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.weapon-icon-ring::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 0.6rem;
+    border: 1.5px dashed var(--weapon-aura, #f43f5e);
+    opacity: 0.25;
+    transition: opacity 0.25s ease;
+}
+
+.weapon-card:hover .weapon-icon-ring::before,
+.weapon-card.selected .weapon-icon-ring::before,
+.weapon-card.is-selected .weapon-icon-ring::before {
+    opacity: 0.9;
+    animation: weaponRingSpin 6s linear infinite;
+}
+
+.weapon-card:hover .weapon-icon-ring,
+.weapon-card.selected .weapon-icon-ring,
+.weapon-card.is-selected .weapon-icon-ring {
+    transform: scale(1.14) rotate(-6deg);
+    filter: drop-shadow(0 0 12px var(--weapon-aura, #f43f5e));
+}
+
+/* 2. ปัดหมอกสีเทาเพื่อคืนสี (Scratch / Wipe Fog Canvas) */
+.scratch-stage-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 230px;
+    margin: 0 auto;
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    user-select: none;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.scratch-revealed-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2e1065 0%, #be185d 45%, #d97706 85%, #0284c7 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+#scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    transition: opacity 0.65s ease;
+}
+
+#scratch-canvas:active {
+    cursor: grabbing;
+}
+
+#scratch-canvas.shattered {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 3. กดค้างเพื่อชาร์จพลังวิญญาณ (Hold to Resonate Orb) */
+@keyframes screenResonateShake {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(-2px, 2px) rotate(-0.4deg);
+    }
+
+    50% {
+        transform: translate(2px, -1px) rotate(0.4deg);
+    }
+
+    75% {
+        transform: translate(-1px, -2px) rotate(-0.2deg);
+    }
+}
+
+body.is-resonating {
+    animation: screenResonateShake 0.14s linear infinite;
+}
+
+.resonate-orb-btn {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, rgba(244, 63, 94, 0.35), rgba(19, 11, 34, 0.92));
+    border: 2px solid rgba(244, 63, 94, 0.55);
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.3), inset 0 0 20px rgba(168, 85, 247, 0.35);
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.resonate-orb-btn:active,
+.resonate-orb-btn.holding {
+    transform: scale(0.95);
+}
+
+.resonate-ring-svg {
+    position: absolute;
+    inset: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+/* ดวงวิญญาณล่องลอยทรงเปลวไฟ (Soul Wisps) */
+@keyframes wispFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px) scale(1);
+    }
+
+    50% {
+        transform: translateY(-16px) scale(1.06);
+    }
+}
+
+.se-wisp {
+    position: absolute;
+    opacity: 0.55;
+    animation: wispFloat 7s ease-in-out infinite;
+    transition: opacity 1s ease;
+}
+
+body.color-restored .se-wisp {
+    opacity: 0.85;
+}
+
+.se-wisp-1 {
+    left: 7%;
+    top: 18%;
+    width: 34px;
+    animation-delay: 0s;
+}
+
+.se-wisp-2 {
+    left: 15%;
+    bottom: 24%;
+    width: 26px;
+    animation-delay: -2.4s;
+}
+
+.se-wisp-3 {
+    right: 14%;
+    bottom: 28%;
+    width: 30px;
+    animation-delay: -4.2s;
+}
+
+.se-wisp-4 {
+    right: 26%;
+    top: 22%;
+    width: 22px;
+    animation-delay: -1.5s;
+}
+
+.se-wisp path {
+    fill: var(--wisp-color);
+    transition: fill 1s ease;
+}
+
+/* เส้นขอบฟ้าหอคอยกอธิค Death City ด้านล่างสุด */
+.se-skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(75px, 13vh, 145px);
+    opacity: 0.78;
+}
+
+.se-skyline path {
+    fill: var(--skyline-color);
+    transition: fill 1s ease;
+}
+
+.se-tower-win {
+    fill: #fde047;
+    animation: windowTwinkle 4.5s ease-in-out infinite;
+    transition: fill 1s ease, opacity 1s ease;
+}
+
+body:not(.color-stage-2):not(.color-stage-3):not(.color-restored) .se-tower-win {
+    fill: #a1a1aa;
+    opacity: 0.25;
+}
+
+body.color-stage-2 .se-tower-win {
+    fill: #7dd3fc;
+    opacity: 0.65;
+}
+
+body.color-stage-3 .se-tower-win {
+    fill: #f0abfc;
+    opacity: 0.82;
+}
+
+/* ป้ายชื่อบทและหัวข้อหลักสไตล์ Soul Eater */
+.se-eyebrow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    padding-bottom: 0.35rem;
+    border-bottom: 1.5px solid var(--accent-color);
+    animation: badgeExpand 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.se-eyebrow-badge::before,
+.se-eyebrow-badge::after {
+    content: "✦";
+    color: var(--accent-color);
+    font-size: 0.8em;
+    animation: badgeStarSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.se-title {
+    text-shadow: 2px 2px 0px var(--title-shadow-1), -1.5px -1.5px 0px var(--title-shadow-2);
+    transition: text-shadow 0.8s ease;
+}
+
+@keyframes choiceEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px) skewX(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) skewX(0deg);
+    }
+}
+
+@keyframes choicePickedPulse {
+    0% {
+        transform: translateX(6px) scale(1);
+    }
+
+    45% {
+        transform: translateX(4px) scale(0.98);
+    }
+
+    100% {
+        transform: translateX(6px) scale(1);
+    }
+}
+
+@keyframes soulSparkle {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(90deg) scale(1.25);
+    }
+}
+
+/* เอฟเฟกต์จังหวะคลิกเลือกตัวเลือก (Slash Sweep + Soul Burst Ring) */
+@keyframes choiceSlashSweep {
+    0% {
+        transform: translateX(-120%) skewX(-25deg);
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateX(260%) skewX(-25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes clickSoulBurst {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+    }
+}
+
+.choice-slash-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.72), rgba(255, 255, 255, 0.9), transparent);
+    pointer-events: none;
+    animation: choiceSlashSweep 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.soul-burst-ring {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 3px solid #facc15;
+    box-shadow: 0 0 18px #f43f5e, inset 0 0 12px #facc15;
+    pointer-events: none;
+    z-index: 60;
+    animation: clickSoulBurst 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* เอฟเฟกต์เพิ่มเติมในหน้ากดค้างชาร์จพลัง (Hold to Resonate) */
+@keyframes resonateWaveExpand {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+@keyframes resonateFlashExplosion {
+    0% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.resonate-wave-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2.5px solid #facc15;
+    box-shadow: 0 0 22px rgba(244, 63, 94, 0.75);
+    pointer-events: none;
+    animation: resonateWaveExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.resonate-flash-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(250, 204, 21, 0.65) 45%, rgba(244, 63, 94, 0.35) 100%);
+    pointer-events: none;
+    z-index: 70;
+    animation: resonateFlashExplosion 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =========================================================
+           SOUL EATER KINETIC TEXT ANIMATIONS (หน้าปก / เนื้อเรื่อง / ฉากจบ)
+           ========================================================= */
+@keyframes gothicPopSlam {
+    0% {
+        opacity: 0;
+        transform: scale(1.28) translateY(-10px) skewX(-6deg);
+        filter: blur(4px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(0.97) translateY(2px) skewX(2deg);
+        filter: blur(0px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) skewX(0deg);
+    }
+}
+
+@keyframes chromaticTremor {
+
+    0%,
+    100% {
+        text-shadow: 2px 2px 0px var(--title-shadow-1), -1.5px -1.5px 0px var(--title-shadow-2);
+    }
+
+    25% {
+        text-shadow: 3px 1.5px 0px var(--title-shadow-1), -2px -2px 0px var(--title-shadow-2);
+    }
+
+    50% {
+        text-shadow: 1.5px 2.5px 0px var(--title-shadow-1), -1px -1.5px 0px var(--title-shadow-2);
+    }
+
+    75% {
+        text-shadow: 2.5px 1px 0px var(--title-shadow-1), -2.5px -1px 0px var(--title-shadow-2);
+    }
+}
+
+@keyframes badgeExpand {
+    0% {
+        opacity: 0;
+        letter-spacing: 0.34em;
+        transform: translateY(-6px) scaleX(0.86);
+    }
+
+    100% {
+        opacity: 1;
+        letter-spacing: 0.14em;
+        transform: translateY(0) scaleX(1);
+    }
+}
+
+@keyframes badgeStarSpin {
+    0% {
+        transform: rotate(-180deg) scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes kineticSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) skewX(-3deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-2px) skewX(1deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) skewX(0deg);
+    }
+}
+
+@keyframes soulLineReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0px);
+    }
+}
+
+@keyframes soulDialoguePulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    50% {
+        text-shadow: 0 0 16px var(--accent-glow), 0 0 4px rgba(255, 255, 255, 0.35);
+    }
+}
+
+@keyframes soulResonanceImpact {
+    0% {
+        opacity: 0;
+        transform: scale(1.42) translateY(-8px);
+        filter: blur(6px);
+    }
+
+    55% {
+        opacity: 1;
+        transform: scale(0.95) translateY(2px);
+        filter: blur(0px);
+    }
+
+    80% {
+        transform: scale(1.03);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* คลาสแอนิเมชันข้อความ */
+.anim-gothic-slam {
+    animation: gothicPopSlam 0.62s cubic-bezier(0.22, 1, 0.36, 1) both,
+        chromaticTremor 4.5s ease-in-out 0.65s infinite;
+}
+
+.anim-subtitle-float {
+    animation: soulLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.anim-kinetic-up {
+    animation: kineticSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-resonance-impact {
+    animation: soulResonanceImpact 0.72s cubic-bezier(0.22, 1, 0.36, 1) both,
+        chromaticTremor 3.8s ease-in-out 0.75s infinite;
+}
+
+.story-line-segment {
+    display: block;
+    margin-bottom: 0.65rem;
+    opacity: 0;
+    animation: soulLineReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.story-line-segment:last-child {
+    margin-bottom: 0;
+}
+
+.soul-quote-highlight {
+    color: #ffffff;
+    font-weight: 500;
+    border-bottom: 1px dashed var(--accent-color);
+    padding-bottom: 1px;
+    animation: soulDialoguePulse 2.8s ease-in-out infinite;
+}
+
+body.color-restored .soul-quote-highlight {
+    color: #fde047;
+    border-bottom-color: #f43f5e;
+}
+
+/* แถบความคืบหน้าสไตล์ Soul Resonance Gauge + ลำแสงสแกน */
+@keyframes gaugeScanBeam {
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(280%);
+    }
+}
+
+@keyframes stageEnterSmooth {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stage-smooth-enter {
+    animation: stageEnterSmooth 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.soul-gauge-wrap {
+    position: relative;
+    transform: skewX(-18deg);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
+}
+
+.progress-fill {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent-color);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.8s ease;
+}
+
+.progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    animation: gaugeScanBeam 2.2s linear infinite;
+}
+
+body.color-stage-1 .progress-fill {
+    background: linear-gradient(90deg, #94a3b8, #a78bfa);
+}
+
+body.color-stage-2 .progress-fill {
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+}
+
+body.color-stage-3 .progress-fill {
+    background: linear-gradient(90deg, #38bdf8, #e879f9, #f43f5e);
+}
+
+body.color-restored .progress-fill {
+    background: linear-gradient(90deg, #38BDF8, #A855F7, #F43F5E, #FACC15);
+}
+
+/* ปุ่มหลักทรงตัดเฉียงอสมมาตรคล้ายคมเคียว + เงาเฉียงคมแบบมังงะ */
+.btn-primary-wrap {
+    display: inline-block;
+    filter: drop-shadow(4px 4px 0px var(--manga-shadow));
+    transition: filter 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-primary-wrap:hover {
+    transform: translate(-2px, -3px);
+    filter: drop-shadow(6px 6px 0px var(--manga-shadow));
+}
+
+.btn-primary-wrap:active {
+    transform: translate(1px, 1px) scale(0.97);
+    filter: drop-shadow(2px 2px 0px var(--manga-shadow));
+}
+
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background-color 0.4s ease, filter 0.25s ease;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent,
+            rgba(255, 255, 255, 0.55),
+            transparent);
+    transform: skewX(-24deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.08);
+}
+
+.btn-primary:hover::after {
+    left: 155%;
+}
+
+/* ปุ่มตัวเลือกคำตอบทรงตัดเฉียงอสมมาตร (Scythe-Cut) + เงาเฉียงคม */
+.choice-btn {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--choice-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--choice-border);
+    clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 10px 100%, 0% calc(100% - 10px));
+    opacity: 0;
+    animation: choiceEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s ease;
+}
+
+.choice-btn:nth-child(1) {
+    animation-delay: 0.03s;
+}
+
+.choice-btn:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.choice-btn:nth-child(3) {
+    animation-delay: 0.13s;
+}
+
+.choice-btn:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.choice-btn:nth-child(5) {
+    animation-delay: 0.23s;
+}
+
+.choice-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(225deg, var(--accent-color) 48%, transparent 50%);
+    opacity: 0.35;
+    transition: opacity 0.22s ease;
+}
+
+.choice-btn:hover {
+    transform: translateX(7px);
+    background-color: var(--choice-hover-bg);
+    border-left-color: var(--accent-color);
+}
+
+.choice-btn:hover::before {
+    opacity: 0.95;
+}
+
+.choice-btn:active {
+    transform: translateX(3px) scale(0.985);
+    transition-duration: 0.1s;
+}
+
+/* สัญลักษณ์ดาววิญญาณ 4 แฉกหน้าตัวเลือก */
+.choice-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.38);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 0.22s ease,
+        text-shadow 0.22s ease;
+}
+
+.choice-btn:hover .choice-star {
+    transform: rotate(45deg) scale(1.35);
+    color: var(--accent-color);
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.choice-btn.picked,
+.choice-btn.is-selected {
+    transform: translateX(6px);
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.24) 0%, rgba(250, 204, 21, 0.11) 100%);
+    border-color: rgba(244, 63, 94, 0.65);
+    border-left: 4px solid #facc15;
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.3);
+    animation: choiceEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        soulSelectedPulse 2.6s ease-in-out 0.36s infinite;
+}
+
+.choice-btn.picked::before,
+.choice-btn.is-selected::before {
+    opacity: 1;
+    background: linear-gradient(225deg, #facc15 48%, transparent 50%);
+}
+
+.choice-btn.picked .choice-star,
+.choice-btn.is-selected .choice-star {
+    color: #facc15;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+    animation: soulSparkle 1.6s ease-in-out infinite;
+}
+
+.choice-selected-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #09090b;
+    background: linear-gradient(90deg, #facc15, #fb7185);
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+}
+
+/* ช่องกรอกข้อมูลแบบตัดเฉียงสไตล์ Death City */
+.se-input {
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    border-left: 2.5px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.se-input:focus {
+    border-left-color: #f43f5e;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* แถบสีดำสนิทสำหรับข้อ 2, 3, 5, 7, 9 ในหน้าบัตรผ่านนักเดินทาง */
+.se-black-bar {
+    background-color: #050508 !important;
+    color: #ffffff !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    border-left: 3px solid #f43f5e;
+}
+
+.se-black-bar:focus {
+    background-color: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.45);
+    border-left-color: #facc15;
+}
+
+.se-black-bar option {
+    background-color: #050508;
+    color: #ffffff;
+}
+
+/* ปุ่มแท็กแบบ Bouncy Spring */
+.spring-pill {
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.spring-pill:hover {
+    transform: translateY(-2px) scale(1.04);
+    color: #FFFFFF;
+}
+
+.spring-pill:active {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+}
+
+.spring-pill.active {
+    transform: scale(1.05);
+}
+
+/* ปุ่มย้อนกลับ / ปุ่มข้อความเรียบ */
+.btn-text-link {
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.btn-text-link:hover {
+    transform: translateY(-1px);
+    color: #FFFFFF;
+}
+
+.btn-text-link:active {
+    transform: scale(0.96);
+}

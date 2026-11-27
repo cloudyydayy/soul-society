@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagine City: คืนสุดท้ายก่อนสีจะหายไป | School of Digital Media (SDM)</title>
+    <!-- Google Fonts: Chakra Petch, Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas สำหรับบันทึกภาพผลลัพธ์ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Chakra Petch', 'Prompt', 'sans-serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                        story: ['Sarabun', 'Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-5 py-10 selection:bg-rose-500 selection:text-white relative">
+
+    <!-- =========================================================
+         SOUL EATER BACKGROUND LAYER (Death City Atmosphere)
+         ========================================================= -->
+    <div class="se-bg-layer" aria-hidden="true">
+        <div class="se-bg-gradient"></div>
+        <div class="se-soul-fog"></div>
+        <div class="se-manga-lines"></div>
+
+        <!-- ฝนดาวตกวิญญาณ (Soul Shooting Stars) -->
+        <div class="se-shooting-star se-star-1"></div>
+        <div class="se-shooting-star se-star-2"></div>
+        <div class="se-shooting-star se-star-3"></div>
+
+        <!-- ประกายวิญญาณลอยขึ้น (Soul Sparks) -->
+        <div class="se-spark se-spark-1"></div>
+        <div class="se-spark se-spark-2"></div>
+        <div class="se-spark se-spark-3"></div>
+        <div class="se-spark se-spark-4"></div>
+        <div class="se-spark se-spark-5"></div>
+
+        <!-- พระจันทร์เสี้ยวยิ้มแสยะฟันซิกแซก (Soul Eater Crescent Moon) -->
+        <svg id="se-moon-svg" class="se-moon" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <g class="se-moon-inner">
+                <!-- ตัวพระจันทร์เสี้ยว -->
+                <path class="moon-crescent" d="M148 16 C82 14 28 66 28 130 C28 176 58 214 102 222 C74 196 64 156 76 116 C89 72 124 38 166 26 C160 20 154 17 148 16 Z" />
+                <!-- ดวงตาขี้เล่นแบบกอธิค -->
+                <g class="moon-eye">
+                    <path class="moon-grin" d="M84 84 L106 76 L98 96 Z" />
+                </g>
+                <!-- รอยยิ้มแสยะกว้าง + ซี่ฟันซิกแซก -->
+                <g class="moon-mouth-group">
+                    <path class="moon-grin" d="M62 124 Q92 162 134 148 Q106 184 62 152 Z" />
+                    <path class="moon-teeth" fill="none" stroke-width="2.5" stroke-linejoin="round" d="M68 134 L77 152 L86 138 L95 158 L105 142 L114 156 L123 144" />
+                </g>
+            </g>
+        </svg>
+
+        <!-- ดวงวิญญาณล่องลอยทรงเปลวไฟ (Soul Wisps) -->
+        <svg class="se-wisp se-wisp-1" viewBox="0 0 40 54" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2 C25 13 36 21 36 33 C36 44 29 52 20 52 C11 52 4 44 4 33 C4 23 13 15 16 8 C17 13 20 15 20 2 Z" />
+        </svg>
+        <svg class="se-wisp se-wisp-2" viewBox="0 0 40 54" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2 C25 13 36 21 36 33 C36 44 29 52 20 52 C11 52 4 44 4 33 C4 23 13 15 16 8 C17 13 20 15 20 2 Z" />
+        </svg>
+        <!-- เส้นขอบฟ้าหอคอยกอธิค Death City ด้านล่าง + ไฟหน้าต่างกะพริบ -->
+        <svg class="se-skyline" viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 160 L0 122 L38 122 L52 72 L66 122 L120 122 L120 98 L145 98 L145 128 L210 128 L228 54 L246 128 L315 128 L315 104 L360 104 L360 132 L440 132 L462 42 L484 132 L560 132 L560 92 L605 92 L605 126 L690 126 L720 24 L750 126 L830 126 L830 96 L885 96 L885 130 L965 130 L988 52 L1011 130 L1095 130 L1095 102 L1145 102 L1145 128 L1225 128 L1245 64 L1265 128 L1345 128 L1345 95 L1390 95 L1390 124 L1440 124 L1440 160 Z" />
+            <!-- หน้าต่างหอคอยส่องแสงกะพริบ -->
+            <rect class="se-tower-win" x="225" y="88" width="6" height="12" style="animation-delay: 0.2s;" />
+            <rect class="se-tower-win" x="459" y="76" width="6" height="14" style="animation-delay: 1.4s;" />
+            <rect class="se-tower-win" x="716" y="62" width="8" height="18" style="animation-delay: 0.7s;" />
+            <rect class="se-tower-win" x="716" y="88" width="8" height="14" style="animation-delay: 2.1s;" />
+            <rect class="se-tower-win" x="985" y="86" width="6" height="12" style="animation-delay: 1.1s;" />
+            <rect class="se-tower-win" x="1242" y="94" width="6" height="11" style="animation-delay: 2.6s;" />
+        </svg>
+    </div>
+
+    <!-- ปุ่มย้อนกลับมุมซ้ายบน -->
+    <button id="back-btn" onclick="handleBack()" class="btn-text-link hidden fixed top-5 left-5 sm:top-7 sm:left-9 text-zinc-400 text-base sm:text-lg flex items-center gap-1.5 cursor-pointer z-30 py-2 px-3 tracking-wider">
+        <span class="text-sm sm:text-base">◀</span>
+        <span>ย้อนกลับ</span>
+    </button>
+
+    <!-- พื้นที่หลักกึ่งกลางหน้าจอ (Frameless Minimalist Canvas) -->
+    <main class="w-full max-w-[740px] mx-auto flex flex-col items-center justify-center relative z-10">
+
+        <!-- =========================================================
+             1. TITLE SCREEN (หน้าเริ่มต้นไร้กรอบ)
+             ========================================================= -->
+        <section id="screen-title" class="w-full flex flex-col items-center justify-center text-center py-6">
+            <p class="se-eyebrow-badge text-sm sm:text-base text-zinc-300 uppercase mb-5">
+                IMAGINE DESIGN EVENT • SCHOOL OF DIGITAL MEDIA
+            </p>
+
+            <h1 class="se-title anim-gothic-slam font-display text-6xl sm:text-8xl font-bold text-white tracking-wider uppercase leading-none">
+                <img src="image/logo.svg" alt="">
+            </h1>
+            <p class="anim-subtitle-float font-display text-2xl sm:text-4xl font-semibold text-zinc-200 mt-4 tracking-wide">
+                คืนสุดท้ายก่อนสีจะหายไป
+            </p>
+            <p class="anim-subtitle-float font-story text-lg sm:text-xl text-zinc-300 max-w-[560px] mt-5 leading-relaxed" style="animation-delay: 0.42s;">
+                เมื่อเมืองแห่งจินตนาการกำลังจะกลายเป็นสีเทาตลอดกาล<br>มีเพียงเสียงสะท้อนจากตัวตนของเธอเท่านั้นที่จะปลุกสีสันให้คืนชีพ
+            </p>
+
+            <!-- รูปภาพหน้าเริ่มต้น (แสดงเฉพาะเมื่อใส่ภาพใน customImages.title) 
+            <div id="art-title" class="hidden w-64 h-52 sm:w-80 sm:h-64 my-6 flex items-center justify-center"></div> -->
+
+            <div class="mt-9 anim-subtitle-float" style="animation-delay: 0.56s;">
+                <span class="btn-primary-wrap">
+                    <button onclick="startGame()" class="btn-primary px-12 py-4 font-display font-bold text-xl sm:text-2xl cursor-pointer tracking-wider">
+                        เริ่มต้นการเดินทาง ✦
+                    </button>
+                </span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. STORY & QUIZ STAGE (ฉากเล่าเรื่องและคำถามไร้กรอบ)
+             ========================================================= -->
+        <section id="screen-stage" class="hidden w-full flex flex-col items-center justify-center text-center py-4">
+            <!-- แถบความคืบหน้า Soul Resonance Gauge -->
+            <div class="w-[280px] sm:w-[380px] mb-7">
+                <div class="flex justify-between items-center text-sm sm:text-base tracking-[0.18em] text-zinc-400 uppercase mb-1.5 px-1">
+                    <span>SOUL RESONANCE</span>
+                    <span id="progress-percent-label">5%</span>
+                </div>
+                <div class="soul-gauge-wrap w-full h-[8px] overflow-hidden">
+                    <div id="top-progress" class="h-full progress-fill" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- ป้ายชื่อบท -->
+            <p id="slide-eyebrow" class="se-eyebrow-badge text-base sm:text-lg text-zinc-300 uppercase mb-5">
+                บทที่ 1
+            </p>
+
+            <!-- รูปภาพประจำฉาก (แสดงเฉพาะเมื่อใส่ภาพใน customImages) -->
+            <div id="art-stage" class="hidden w-60 h-48 sm:w-72 sm:h-56 my-3 flex items-center justify-center"></div>
+
+            <!-- โหมดเล่าเรื่อง (Story Mode) -->
+            <div id="mode-story" class="w-full max-w-[680px] flex flex-col items-center">
+                <h2 id="story-title" class="se-title font-display text-3xl sm:text-5xl font-bold text-white mb-6 leading-snug">
+                    หัวข้อเรื่อง
+                </h2>
+                <div id="story-body" onclick="revealAllStoryText()" title="คลิกเพื่อแสดงข้อความทั้งหมดทันที" class="font-story text-lg sm:text-[22px] text-zinc-200 leading-[1.85] cursor-pointer mb-9">
+                </div>
+                <div id="story-next-wrap">
+                    <span class="btn-primary-wrap">
+                        <button type="button" onclick="advanceStep()" class="btn-primary px-12 py-4 font-display font-bold text-lg sm:text-xl cursor-pointer tracking-wider">
+                            ถัดไป ✦
+                        </button>
+                    </span>
+                </div>
+            </div>
+
+            <!-- โหมดคำถาม (Question Mode) -->
+            <div id="mode-question" class="hidden w-full max-w-[680px] flex flex-col items-center">
+                <h2 id="question-title" class="se-title font-display text-3xl sm:text-5xl font-bold text-white mb-5 leading-snug">
+                    หัวข้อคำถาม
+                </h2>
+                <div id="question-text" class="font-story text-lg sm:text-[22px] text-zinc-200 leading-[1.85] mb-8">
+                </div>
+
+                <div id="choices-list" class="w-full max-w-[640px] space-y-3.5 text-left">
+                    <!-- สร้างตัวเลือกแบบสุ่มลำดับด้วย JS -->
+                </div>
+
+                <!-- 1. โหมดเลือกอาวุธคู่ใจ (Interactive Soul Weapon Cards - ฉาก 1.2) -->
+                <div id="weapon-picker-area" class="hidden w-full max-w-[660px] mt-1">
+                    <div id="weapon-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left"></div>
+                </div>
+
+                <!-- 2. โหมดปัดหมอกสีเทาเพื่อคืนสี (Scratch to Restore Color - ก่อนเข้าบทที่ 5) -->
+                <div id="scratch-fog-area" class="hidden w-full max-w-[600px] mt-1 flex flex-col items-center">
+                    <div class="scratch-stage-wrap">
+                        <div class="scratch-revealed-bg">
+                            <span class="font-display text-sm sm:text-base tracking-[0.2em] text-amber-200 uppercase mb-1.5">IMAGINE CITY AWAKENS</span>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-white drop-shadow">สีสันของเมืองกำลังตื่นขึ้น!</p>
+                            <p class="font-story text-base sm:text-lg text-rose-100 mt-1.5">แสงไฟแห่งคืนเทศกาลส่องสว่างไปทั่วจัตุรัสแล้ว</p>
+                        </div>
+                        <canvas id="scratch-canvas"></canvas>
+                    </div>
+                    <div class="w-full max-w-[400px] mt-4 flex items-center justify-between text-base sm:text-lg text-zinc-300">
+                        <span>ปัดหมอกสีเทาบนกรอบด้านบน</span>
+                        <span id="scratch-pct-label" class="font-display font-bold text-lg sm:text-xl text-amber-300">0%</span>
+                    </div>
+                    <button id="scratch-skip-btn" type="button" onclick="completeScratchStage(true)" class="hidden btn-text-link mt-4 text-base text-zinc-400 underline cursor-pointer py-2 px-3">
+                        ปัดหมอกทั้งหมดทันที ▸
+                    </button>
+                </div>
+
+                <!-- 3. โหมดกดค้างเพื่อชาร์จพลังวิญญาณ (Hold to Resonate - ฉาก 5.2) -->
+                <div id="hold-resonate-area" class="hidden w-full max-w-[620px] mt-3 flex flex-col items-center">
+                    <p id="resonate-selected-label" class="font-story text-lg sm:text-xl text-amber-300 mb-6"></p>
+                    <button id="resonate-orb-btn" type="button" class="resonate-orb-btn flex flex-col items-center justify-center cursor-pointer">
+                        <svg class="resonate-ring-svg" viewBox="0 0 168 168">
+                            <circle cx="84" cy="84" r="76" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+                            <circle id="resonate-ring-progress" cx="84" cy="84" r="76" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="477.5" />
+                        </svg>
+                        <span id="resonate-pct-text" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wider">0%</span>
+                        <span class="font-sans text-sm text-rose-200 tracking-widest uppercase mt-1">กดค้างไว้</span>
+                    </button>
+                    <p class="font-story text-base sm:text-lg text-zinc-300 mt-5">กดค้างที่ดวงวิญญาณจนพลังเต็ม 100% เพื่อปลดปล่อยสีสันทั้งเมือง</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. FINAL GATE: บัตรผ่านนักเดินทาง (ไร้กรอบข้อความ)
+             ========================================================= -->
+        <section id="screen-pass" class="hidden w-full flex flex-col items-center justify-center text-center py-4">
+            <div class="w-[280px] sm:w-[380px] mb-8">
+                <div class="flex justify-between items-center text-sm sm:text-base tracking-[0.18em] text-rose-300 uppercase mb-1.5 px-1">
+                    <span>SOUL RESONANCE</span>
+                    <span>96%</span>
+                </div>
+                <div class="soul-gauge-wrap w-full h-[8px] overflow-hidden">
+                    <div class="h-full progress-fill" style="width: 96%;"></div>
+                </div>
+            </div>
+
+            <!-- รูปภาพหน้าบัตรผ่าน (แสดงเฉพาะเมื่อใส่ภาพใน customImages.pass_card) -->
+            <div id="art-passport" class="hidden w-52 h-40 sm:w-64 sm:h-48 mb-5 flex items-center justify-center"></div>
+
+            <p class="se-eyebrow-badge text-base sm:text-lg text-rose-300 uppercase mb-3">
+                ประตูสุดท้าย • PASS TO THE TRAVELER
+            </p>
+            <h2 class="se-title font-display text-3xl sm:text-5xl font-bold text-white mb-4">
+                บัตรผ่านนักเดินทาง
+            </h2>
+            <p class="font-story text-lg sm:text-xl text-zinc-300 max-w-[600px] mb-8 leading-relaxed">
+                ก่อนเธอจะก้าวขึ้นเวทีใหญ่ ผู้เฝ้าประตูขอดูบัตรผ่านสักใบ<br>กรอกเท่าที่สะดวกได้เลย ข้อไหนไม่อยากตอบก็ข้ามได้
+            </p>
+
+            <form id="traveler-form" onsubmit="submitTravelerPass(event)" class="w-full max-w-[640px] space-y-6 text-left font-sans">
+                
+                <!-- 1. ชื่อเล่น -->
+                <div>
+                    <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">1. ชื่อเล่นของเธอ</label>
+                    <input type="text" id="pass-nickname" placeholder="พิมพ์ชื่อเล่นของเธอ..." class="se-input w-full px-4 py-3.5 bg-white/5 border-y border-r border-white/15 text-white placeholder-zinc-500 text-lg focus:outline-none">
+                </div>
+
+                <!-- 2 & 3. ชั้นเรียน & สายการเรียน (แถบสีดำ) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">2. ตอนนี้เรียนอยู่ชั้นไหน</label>
+                        <select id="pass-grade" class="se-input se-black-bar w-full px-4 py-3.5 text-lg focus:outline-none">
+                            <option value="">เลือกชั้นเรียน (ข้ามได้)</option>
+                            <option value="ม.4">ม.4</option>
+                            <option value="ม.5">ม.5</option>
+                            <option value="ม.6">ม.6</option>
+                            <option value="ปวช.">ปวช.</option>
+                            <option value="ปวส.">ปวส.</option>
+                            <option value="อื่น ๆ">อื่น ๆ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">3. เรียนสายอะไรอยู่</label>
+                        <select id="pass-stream" class="se-input se-black-bar w-full px-4 py-3.5 text-lg focus:outline-none">
+                            <option value="">เลือกสายการเรียน (ข้ามได้)</option>
+                            <option value="ศิลป์-คำนวณ">ศิลป์-คำนวณ</option>
+                            <option value="ศิลป์-ภาษา">ศิลป์-ภาษา</option>
+                            <option value="วิทย์-คณิต">วิทย์-คณิต</option>
+                            <option value="สายอาชีพ">สายอาชีพ</option>
+                            <option value="อื่น ๆ">อื่น ๆ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 4 & 5. จังหวัด & รู้จักคณะจากที่ไหน (ข้อ 5 แถบสีดำ) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">4. อยู่จังหวัดอะไร</label>
+                        <input type="text" id="pass-province" placeholder="เช่น กรุงเทพฯ, นนทบุรี..." class="se-input w-full px-4 py-3.5 bg-white/5 border-y border-r border-white/15 text-white placeholder-zinc-500 text-lg focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">5. รู้จักคณะนี้จากที่ไหน</label>
+                        <select id="pass-source" class="se-input se-black-bar w-full px-4 py-3.5 text-lg focus:outline-none">
+                            <option value="">เลือกช่องทาง (ข้ามได้)</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="เพื่อนหรือรุ่นพี่">เพื่อนหรือรุ่นพี่</option>
+                            <option value="ครูแนะแนว">ครูแนะแนว</option>
+                            <option value="งานกิจกรรม">งานกิจกรรม</option>
+                            <option value="อื่น ๆ">อื่น ๆ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 6. เลือกคณะโดยดูจากอะไรมากที่สุด (เลือกได้สูงสุด 2 ข้อ) -->
+                <div>
+                    <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2.5">6. เลือกคณะโดยดูจากอะไรมากที่สุด <span class="text-rose-300 text-base">(เลือกได้สูงสุด 2 ข้อ)</span></label>
+                    <div id="factors-group" class="flex flex-wrap gap-2.5"></div>
+                </div>
+
+                <!-- 7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ (แถบสีดำ) -->
+                <div>
+                    <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">7. ตอนนี้อยู่ขั้นไหนของการเลือกคณะ</label>
+                    <select id="pass-stage" class="se-input se-black-bar w-full px-4 py-3.5 text-lg focus:outline-none">
+                        <option value="">เลือกสถานะปัจจุบัน (ข้ามได้)</option>
+                        <option value="เพิ่งเริ่มหาข้อมูล">เพิ่งเริ่มหาข้อมูล</option>
+                        <option value="กำลังเปรียบเทียบหลายที่">กำลังเปรียบเทียบหลายที่</option>
+                        <option value="ตั้งใจสมัครแล้ว">ตั้งใจสมัครแล้ว</option>
+                        <option value="รอผลสอบที่อื่นก่อน">รอผลสอบที่อื่นก่อน</option>
+                    </select>
+                </div>
+
+                <!-- 8. เคยทำงานสร้างสรรค์อะไรมาบ้าง -->
+                <div>
+                    <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2.5">8. เคยทำงานสร้างสรรค์อะไรมาบ้าง <span class="text-zinc-400 text-base">(เลือกได้หลายข้อ)</span></label>
+                    <div id="works-group" class="flex flex-wrap gap-2.5"></div>
+                </div>
+
+                <!-- 9. อยากรับข่าวสารของคณะทางไหน (แถบสีดำ) -->
+                <div>
+                    <label class="block text-lg sm:text-[20px] text-zinc-200 mb-2">9. อยากรับข่าวสารของคณะทางไหน</label>
+                    <select id="pass-channel" class="se-input se-black-bar w-full px-4 py-3.5 text-lg focus:outline-none">
+                        <option value="">เลือกช่องทางรับข่าวสาร (ข้ามได้)</option>
+                        <option value="LINE">LINE</option>
+                        <option value="อีเมล">อีเมล</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="โทรศัพท์">โทรศัพท์</option>
+                    </select>
+                </div>
+
+                <!-- ปุ่มก้าวขึ้นเวที / บันทึกภาพบัตรผ่าน / ข้ามไปดูผลลัพธ์ -->
+                <div class="pt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+                    <span class="btn-primary-wrap w-full sm:w-auto">
+                        <button type="submit" class="btn-primary w-full sm:w-auto px-11 py-4 font-display font-bold text-lg sm:text-xl cursor-pointer tracking-wider">
+                            ก้าวขึ้นเวทีเทศกาล ✦
+                        </button>
+                    </span>
+                    <button type="button" onclick="downloadTravelerPassImage()" class="spring-pill px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-display font-semibold text-base sm:text-lg cursor-pointer tracking-wider border border-white/20">
+                        บันทึกภาพบัตรผ่าน ✦
+                    </button>
+                    <button type="button" onclick="skipTravelerPass()" class="btn-text-link text-zinc-400 text-lg cursor-pointer py-2 px-3">
+                        ข้ามไปดูผลลัพธ์ →
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             4. FINALE SCREEN (ฉากจบไร้กรอบข้อความ)
+             ========================================================= -->
+        <section id="screen-result" class="hidden w-full flex flex-col items-center justify-center text-center py-4">
+            
+            <!-- พื้นที่สำหรับบันทึกภาพ PNG (ไร้กรอบเส้นขอบ) -->
+            <div id="result-poster" class="w-full max-w-[680px] px-5 py-7 bg-[#130b22] flex flex-col items-center text-center">
+                <p id="result-greeting" class="se-eyebrow-badge text-base sm:text-lg text-rose-300 uppercase mb-4">
+                    ฉากจบ • เธอคือนักเดินทางแบบไหน
+                </p>
+
+                <!-- รูปภาพประจำฉากจบ (รองรับทั้งแบบเดี่ยว 5 สาขา และ Hybrid 10 คู่สาขา) -->
+                <div id="art-result" class="hidden w-52 h-52 sm:w-60 sm:h-60 my-3 flex items-center justify-center"></div>
+
+                <!-- รหัสสาขา -->
+                <p id="result-codes" class="font-display text-base sm:text-lg font-bold tracking-[0.22em] text-cyan-300 mb-2">
+                    [DGA]
+                </p>
+
+                <!-- ชื่อฉายานักเดินทาง -->
+                <h1 id="result-title" class="se-title anim-resonance-impact font-display text-4xl sm:text-6xl font-bold text-white leading-snug">
+                    นักรังสรรค์จินตนาการ
+                </h1>
+
+                <!-- สาขาที่เรียนได้ที่ SDM -->
+                <p id="result-major" class="anim-subtitle-float text-xl sm:text-2xl text-amber-300 font-medium mt-3 mb-6" style="animation-delay: 0.2s;">
+                    เรียนได้ที่: สาขา Digital Arts • School of Digital Media (SDM)
+                </p>
+
+                <!-- คำบรรยายฉากจบ (ลอยตัวไร้กรอบ) -->
+                <div id="result-desc" class="font-story text-lg sm:text-[20px] text-zinc-200 leading-[1.95] max-w-[620px] mx-auto mb-8">
+                    ภาพวาดของเธอคือสีแรกที่ย้อมเมืองให้กลับมามีชีวิต...
+                </div>
+
+                <!-- รายชื่ออาชีพที่เกี่ยวข้อง (ไร้กรอบกล่องข้อความ) -->
+                <div class="w-full max-w-[620px] text-center anim-subtitle-float" style="animation-delay: 0.48s;">
+                    <p class="text-base sm:text-lg text-zinc-400 mb-3 tracking-wider">
+                        ✦ อาชีพที่เกี่ยวข้อง <span class="text-rose-300">(★ ตรงกับเส้นทางที่เธอเลือก)</span> ✦
+                    </p>
+                    <p id="result-careers" class="font-story text-lg text-zinc-200 leading-relaxed">
+                        Illustrator, Concept Artist...
+                    </p>
+                </div>
+
+                <p class="text-sm text-zinc-500 tracking-widest mt-8 uppercase">
+                    Imagine City: คืนสุดท้ายก่อนสีจะหายไป • School of Digital Media (SDM)
+                </p>
+            </div>
+
+            <!-- ปุ่มบันทึกภาพผลลัพธ์ / เล่นอีกครั้ง -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+                <span class="btn-primary-wrap">
+                    <button onclick="downloadResultImage()" class="btn-primary px-10 py-4 font-display font-bold text-lg sm:text-xl cursor-pointer tracking-wider">
+                        บันทึกภาพผลลัพธ์ ✦
+                    </button>
+                </span>
+                <button onclick="restartWholeGame()" class="btn-text-link text-zinc-400 text-lg sm:text-xl cursor-pointer py-2 px-3">
+                    เล่นอีกครั้ง ↻
+                </button>
+            </div>
+
+            <!-- ปุ่มแท็กสำหรับดูข้อมูลทั้ง 5 สาขา (Bouncy Spring ทรงตัดเฉียง) -->
+            <div class="w-full max-w-[680px] mt-10">
+                <p class="text-base sm:text-lg text-zinc-400 mb-3.5 tracking-wider">✦ สำรวจนักเดินทางทั้ง 5 สายของ School of Digital Media ✦</p>
+                <div id="track-explorer-tabs" class="flex flex-wrap items-center justify-center gap-2.5">
+                    <!-- สร้างปุ่มแท็กสาขาด้วย JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast แจ้งเตือนทรงตัดเฉียง -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1d1136] text-white text-base sm:text-lg px-6 py-3.5 shadow-xl z-50 border-l-4 border-rose-500" style="clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);">
+        <span id="toast-text">แจ้งเตือน</span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: CUSTOM IMAGES, NARRATIVE & SCORING ENGINE
+         ========================================================= -->
+    <script src="script.js"></script>
+</body>
+</html>
